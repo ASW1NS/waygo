@@ -1,0 +1,322 @@
+/* ==========================================================================
+   WAYGO — design tokens, base typography and shared UI
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --waygo-ink: #0b2c2d;
+  --waygo-ink-strong: #071f20;
+  --waygo-teal: #0f5c5e;
+  --waygo-teal-soft: #2b7d7d;
+  --waygo-accent: #e07a45;
+  --waygo-accent-dark: #c4612f;
+  --waygo-accent-soft: #fbe9dc;
+
+  /* Surfaces */
+  --waygo-cream: #fbf8f3;
+  --waygo-sand: #f3ede3;
+  --waygo-white: #ffffff;
+  --waygo-line: #e5dfd5;
+  --waygo-line-strong: #d5ccbe;
+
+  /* Text & feedback */
+  --waygo-text: #1b2a2b;
+  --waygo-muted: #68787a;
+  --waygo-muted-light: #96a2a2;
+  --waygo-danger: #b0453f;
+  --waygo-danger-soft: #fcf2f0;
+  --waygo-info: #24575a;
+  --waygo-info-soft: #f1f7f6;
+
+  /* Type */
+  --waygo-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --waygo-font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Times New Roman',
+    serif;
+
+  /* Shape & motion */
+  --waygo-radius-md: 16px;
+  --waygo-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--waygo-cream);
+  color: var(--waygo-text);
+  font-family: var(--waygo-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--waygo-ink);
+  font-family: var(--waygo-font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--waygo-teal);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--waygo-accent-dark);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+::selection {
+  background: rgba(224, 122, 69, 0.22);
+  color: var(--waygo-ink-strong);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(224, 122, 69, 0.45);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Brand lockup
+   -------------------------------------------------------------------------- */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--waygo-ink);
+  line-height: 1;
+  user-select: none;
+}
+
+.brand__mark {
+  position: relative;
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #135859 0%, var(--waygo-ink) 100%);
+  box-shadow: 0 12px 24px -14px rgba(11, 44, 45, 0.8);
+  color: #fff8ef;
+}
+
+.brand__mark::before {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(224, 122, 69, 0.95);
+  content: '';
+  filter: blur(10px);
+}
+
+.brand__mark svg {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.brand__name {
+  font-family: var(--waygo-font-body);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.brand__name span {
+  color: var(--waygo-accent);
+}
+
+.brand--light {
+  color: var(--waygo-white);
+}
+
+.brand--light .brand__mark {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  color: var(--waygo-white);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.brand--sm .brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.brand--sm .brand__mark svg {
+  width: 21px;
+  height: 21px;
+}
+
+.brand--sm .brand__name {
+  font-size: 0.96rem;
+}
+
+/* --------------------------------------------------------------------------
+   Primary button
+   -------------------------------------------------------------------------- */
+
+.btn-waygo {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 54px;
+  padding: 0.85rem 1.5rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--waygo-teal) 0%, var(--waygo-ink) 100%);
+  box-shadow: 0 16px 28px -18px rgba(8, 52, 53, 0.75);
+  color: var(--waygo-white);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s var(--waygo-ease),
+    box-shadow 0.25s var(--waygo-ease), filter 0.25s ease;
+}
+
+.btn-waygo::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.16) 45%,
+    transparent 65%
+  );
+  content: '';
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--waygo-ease);
+}
+
+.btn-waygo:hover:not(:disabled) {
+  color: var(--waygo-white);
+  box-shadow: 0 22px 34px -18px rgba(8, 52, 53, 0.85);
+  filter: saturate(1.05);
+  transform: translateY(-2px);
+}
+
+.btn-waygo:hover:not(:disabled)::before {
+  transform: translateX(120%);
+}
+
+.btn-waygo:active:not(:disabled) {
+  box-shadow: 0 10px 18px -14px rgba(8, 52, 53, 0.7);
+  transform: translateY(0);
+}
+
+.btn-waygo:focus-visible {
+  outline: 3px solid rgba(224, 122, 69, 0.45);
+  outline-offset: 2px;
+}
+
+.btn-waygo i {
+  position: relative;
+  font-size: 1.05em;
+  transition: transform 0.25s var(--waygo-ease);
+}
+
+.btn-waygo:hover:not(:disabled) i.bi-arrow-right {
+  transform: translateX(3px);
+}
+
+.btn-waygo:disabled {
+  cursor: not-allowed;
+  filter: saturate(0.75);
+  opacity: 0.78;
+}
+
+.btn-waygo .spinner-border {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Motion & accessibility helpers
+   -------------------------------------------------------------------------- */
+
+@keyframes waygo-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes waygo-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

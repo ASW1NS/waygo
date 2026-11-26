@@ -1,0 +1,477 @@
+/* ==========================================================================
+   WAYGO — Plan a Trip page
+   Scoped to .waygo-plan-trip so planner styles never leak into other pages.
+   ========================================================================== */
+
+.waygo-plan-trip {
+  --pt-cream: #f6f9f6;
+  --pt-forest: #0f3d2e;
+  --pt-forest-deep: #0a2b21;
+  --pt-forest-soft: #1b5a43;
+  --pt-sage: #8fae9b;
+  --pt-sage-strong: #6f9480;
+  --pt-sage-soft: #eef4ef;
+  --pt-white: #ffffff;
+  --pt-ink: #17251f;
+  --pt-muted: #66756d;
+  --pt-line: #e2eae4;
+  --pt-radius: 24px;
+  --pt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100vh;
+  padding: 48px 24px 64px;
+  background: var(--pt-cream);
+  color: var(--pt-ink);
+  font-family: var(--waygo-font-body, 'Plus Jakarta Sans', sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+.waygo-plan-trip,
+.waygo-plan-trip *,
+.waygo-plan-trip *::before,
+.waygo-plan-trip *::after {
+  box-sizing: border-box;
+}
+
+.waygo-plan-trip__inner {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.waygo-plan-trip__head {
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+
+.waygo-plan-trip__head h1 {
+  margin: 0;
+  color: var(--pt-ink);
+  font-family: var(--waygo-font-display, 'Fraunces', Georgia, serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.waygo-plan-trip__head p {
+  margin: 10px 0 0;
+  color: var(--pt-muted);
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+
+.waygo-plan-trip__card {
+  padding: 34px;
+  border: 1px solid var(--pt-line);
+  border-radius: var(--pt-radius);
+  background: var(--pt-white);
+  box-shadow: 0 24px 60px -40px rgba(15, 61, 46, 0.35);
+}
+
+.waygo-plan-trip__card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--pt-line);
+}
+
+.waygo-plan-trip__card-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--pt-sage-soft);
+  color: var(--pt-forest);
+  font-size: 1.05rem;
+}
+
+.waygo-plan-trip__card-head h2 {
+  margin: 0;
+  color: var(--pt-ink);
+  font-family: var(--waygo-font-display, 'Fraunces', Georgia, serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.waygo-plan-trip__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 22px;
+}
+
+.waygo-plan-trip__field,
+.waygo-plan-trip__fieldset {
+  min-width: 0;
+}
+
+.waygo-plan-trip__field--full,
+.waygo-plan-trip__fieldset {
+  grid-column: 1 / -1;
+}
+
+.waygo-plan-trip__field label,
+.waygo-plan-trip__fieldset legend {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--pt-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.waygo-plan-trip__fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.waygo-plan-trip__control,
+.waygo-plan-trip__stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  border: 1px solid var(--pt-line);
+  border-radius: 14px;
+  background: var(--pt-cream);
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.waygo-plan-trip__control {
+  padding: 0 14px;
+}
+
+.waygo-plan-trip__control:focus-within,
+.waygo-plan-trip__stepper:focus-within {
+  border-color: var(--pt-sage);
+  background: var(--pt-white);
+  box-shadow: 0 0 0 4px rgba(143, 174, 155, 0.18);
+}
+
+.waygo-plan-trip__control > i {
+  flex: none;
+  color: var(--pt-sage-strong);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.waygo-plan-trip__control input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--pt-ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.waygo-plan-trip__control input::placeholder {
+  color: #7f8e85;
+  opacity: 1;
+}
+
+.waygo-plan-trip__control input[type='date'] {
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.waygo-plan-trip__control input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.waygo-plan-trip__control input[type='date']::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.85;
+}
+
+.waygo-plan-trip__control input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.waygo-plan-trip__control input[type='number']::-webkit-outer-spin-button,
+.waygo-plan-trip__control input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.waygo-plan-trip__currency {
+  flex: none;
+  color: var(--pt-forest);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.waygo-plan-trip__suffix {
+  flex: none;
+  color: var(--pt-muted);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.waygo-plan-trip__stepper {
+  justify-content: space-between;
+  gap: 6px;
+  padding: 0 6px;
+}
+
+.waygo-plan-trip__stepper-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--pt-line);
+  border-radius: 10px;
+  background: var(--pt-white);
+  color: var(--pt-forest);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s var(--pt-ease);
+}
+
+.waygo-plan-trip__stepper-button:hover:not(:disabled) {
+  border-color: var(--pt-sage);
+  background: var(--pt-sage-soft);
+}
+
+.waygo-plan-trip__stepper-button:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.waygo-plan-trip__stepper-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.waygo-plan-trip__stepper input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--pt-ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.waygo-plan-trip__stepper input::-webkit-outer-spin-button,
+.waygo-plan-trip__stepper input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.waygo-plan-trip__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.waygo-plan-trip__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--pt-line);
+  border-radius: 999px;
+  background: var(--pt-cream);
+  color: var(--pt-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--pt-ease);
+}
+
+.waygo-plan-trip__chip i {
+  color: var(--pt-sage-strong);
+  font-size: 0.9rem;
+  transition: color 0.25s ease;
+}
+
+.waygo-plan-trip__chip:hover {
+  border-color: var(--pt-sage);
+  background: var(--pt-white);
+  color: var(--pt-ink);
+  transform: translateY(-1px);
+}
+
+.waygo-plan-trip__chip.is-selected {
+  border-color: var(--pt-forest);
+  background: var(--pt-forest);
+  color: var(--pt-white);
+  box-shadow: 0 10px 22px -14px rgba(15, 61, 46, 0.9);
+}
+
+.waygo-plan-trip__chip.is-selected i {
+  color: var(--pt-sage);
+}
+
+.waygo-plan-trip__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px solid var(--pt-line);
+}
+
+.waygo-plan-trip__submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pt-forest);
+  box-shadow: 0 18px 34px -20px rgba(15, 61, 46, 0.9);
+  color: var(--pt-white);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s var(--pt-ease);
+}
+
+.waygo-plan-trip__submit:hover {
+  background: var(--pt-forest-soft);
+  box-shadow: 0 22px 38px -18px rgba(15, 61, 46, 0.85);
+  transform: translateY(-2px);
+}
+
+.waygo-plan-trip__submit i:last-child {
+  color: var(--pt-sage);
+  transition: transform 0.25s var(--pt-ease);
+}
+
+.waygo-plan-trip__submit:hover i:last-child {
+  transform: translateX(3px);
+}
+
+.waygo-plan-trip__submit:focus-visible,
+.waygo-plan-trip__stepper-button:focus-visible,
+.waygo-plan-trip__chip:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.waygo-plan-trip__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.waygo-plan-trip__notice i {
+  flex: none;
+  margin-top: 1px;
+}
+
+.waygo-plan-trip__notice p {
+  margin: 0;
+}
+
+.waygo-plan-trip__notice.is-success {
+  border: 1px solid rgba(143, 174, 155, 0.55);
+  background: var(--pt-sage-soft);
+  color: var(--pt-forest);
+}
+
+.waygo-plan-trip__notice.is-error {
+  border: 1px solid rgba(176, 69, 63, 0.28);
+  background: #fcf2f0;
+  color: #8d3733;
+}
+
+@media (max-width: 991.98px) {
+  .waygo-plan-trip__card {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .waygo-plan-trip {
+    padding: 32px 16px 48px;
+  }
+
+  .waygo-plan-trip__head {
+    margin-bottom: 20px;
+  }
+
+  .waygo-plan-trip__head h1 {
+    font-size: clamp(1.8rem, 8vw, 2.3rem);
+  }
+
+  .waygo-plan-trip__card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+
+  .waygo-plan-trip__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .waygo-plan-trip__field--full,
+  .waygo-plan-trip__fieldset {
+    grid-column: auto;
+  }
+
+  .waygo-plan-trip__actions {
+    justify-content: stretch;
+    margin-top: 22px;
+    padding-top: 20px;
+  }
+
+  .waygo-plan-trip__submit {
+    width: 100%;
+  }
+
+  .waygo-plan-trip__chip {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
