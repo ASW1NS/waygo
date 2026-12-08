@@ -16,6 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from rest_framework_simplejwt.views import TokenRefreshView
 
 admin.site.site_header = "Waygo Administration"
 admin.site.site_title = "Waygo Admin"
@@ -24,4 +25,6 @@ admin.site.index_title = "Waygo"
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('apps.accounts.urls')),
+    path('api/planner/', include('apps.planner.urls')),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 ]

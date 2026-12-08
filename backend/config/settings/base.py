@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "apps.accounts",
+    "apps.planner.apps.PlannerConfig",
     'rest_framework',
     'corsheaders',
 
